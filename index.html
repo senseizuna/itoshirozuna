@@ -509,6 +509,38 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
     }
+
+    /* ── Holiday: snow + Santa hat ── */
+    #snow {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: 3; pointer-events: none;
+    }
+    .hat-z { position: relative; display: inline-block; }
+    .santa-hat {
+      position: absolute; pointer-events: none;
+      width: 0.86em; height: auto;
+      left: -0.02em; top: -0.37em;
+      transform: none;
+      transform-origin: 30% 80%;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+    }
+    .nav-brand .santa-hat { width: 1.35em; left: -0.3em; top: -0.42em; transform: rotate(-16deg); }
+    .title-row {
+      --gw: clamp(46px, 7.5vw, 104px);
+      --gap: clamp(10px, 2.2vw, 30px);
+      position: relative; display: inline-block;
+    }
+    .globe {
+      position: absolute; top: 50%;
+      width: var(--gw); height: auto;
+      margin-top: calc(var(--gw) * -0.62);
+      filter: drop-shadow(0 0 18px rgba(0,229,255,0.18)) drop-shadow(0 10px 16px rgba(0,0,0,0.45));
+      animation: globeSway 5s ease-in-out infinite; transform-origin: 50% 95%;
+    }
+    .globe-l { right: calc(100% + var(--gap)); }
+    .globe-r { left: calc(100% + var(--gap)); animation-delay: -2.5s; }
+    @keyframes globeSway { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+    @media (max-width: 560px) { .globe { display: none; } }
   </style>
 </head>
 <body>
@@ -516,9 +548,26 @@
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hatRed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ff3b3b"/>
+        <stop offset="1" stop-color="#b3121f"/>
+      </linearGradient>
+      <symbol id="santaHat" viewBox="0 0 64 52">
+        <path d="M7 40 C 10 22, 24 6, 44 6 C 54 6, 60 12, 58 20 C 52 15, 44 18, 44 26 L 47 40 Z" fill="url(#hatRed)"/>
+        <path d="M20 38 C 22 26, 30 14, 42 10" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-linecap="round"/>
+        <rect x="3" y="36" width="48" height="12" rx="6" fill="#fff"/>
+        <rect x="3" y="43" width="48" height="5" rx="2.5" fill="#dfe6f0"/>
+        <circle cx="58" cy="22" r="6" fill="#fff"/>
+        <circle cx="59.5" cy="23.5" r="3" fill="#e6ecf5"/>
+      </symbol>
+    </defs>
+  </svg>
 
   <nav id="nav">
-    <a href="#top" class="nav-brand"><span class="nav-mark">IZ</span> ITOSHIRO ZUNA</a>
+    <a href="#top" class="nav-brand"><span class="nav-mark">IZ</span> <span>ITOSHIRO <span class="hat-z">Z<svg class="santa-hat" viewBox="0 0 64 52" aria-hidden="true"><use href="#santaHat"/></svg></span>UNA</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
@@ -535,7 +584,55 @@
     <section class="hero" id="top">
       <div class="hero-content">
         <div class="hero-label">Author • Creator • Inventor</div>
-        <h1>Itoshiro Zuna</h1>
+        <div class="title-row">
+          <svg class="globe globe-l" viewBox="0 0 100 124" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="lGlass" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3a4a8c" stop-opacity="0.55"/><stop offset="0.7" stop-color="#121a44" stop-opacity="0.55"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0.22"/></radialGradient>
+<linearGradient id="lGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#b07a00"/></linearGradient>
+<clipPath id="lClip"><circle cx="50" cy="50" r="41"/></clipPath>
+</defs>
+<ellipse cx="50" cy="118" rx="38" ry="4" fill="rgba(255,215,0,0.18)"/>
+<circle cx="50" cy="50" r="42" fill="url(#lGlass)"/>
+<g clip-path="url(#lClip)">
+<path d="M4 86 Q30 76 50 80 Q72 84 96 76 L96 100 L4 100 Z" fill="#eef4ff"/>
+<circle cx="50" cy="76" r="13" fill="#fff"/><circle cx="50" cy="57" r="9.5" fill="#fff"/><circle cx="50" cy="42" r="7" fill="#fff"/>
+<rect x="44" y="31" width="12" height="3" rx="1" fill="#1b1b2e"/><rect x="46" y="23" width="8" height="9" rx="1" fill="#1b1b2e"/><rect x="46" y="29" width="8" height="2" fill="#d6202b"/>
+<circle cx="47.5" cy="41" r="1" fill="#1b1b2e"/><circle cx="52.5" cy="41" r="1" fill="#1b1b2e"/><path d="M50 43.5 L57 45 L50 45.6 Z" fill="#ff8a1f"/>
+<path d="M43 49.5 Q50 53 57 49.5" stroke="#d6202b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M55 50 L58 58" stroke="#d6202b" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="50" cy="56" r="1" fill="#1b1b2e"/><circle cx="50" cy="61" r="1" fill="#1b1b2e"/>
+<path d="M41 56 L31 49" stroke="#7a4a2a" stroke-width="1.6" stroke-linecap="round"/><path d="M59 56 L69 49" stroke="#7a4a2a" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="33.2" cy="22.5" r="1.5" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="4.8s" begin="-4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="4.8s" begin="-4.2s" repeatCount="indefinite"/></circle><circle cx="22.2" cy="14.7" r="0.9" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.4s" begin="-1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.4s" begin="-1.8s" repeatCount="indefinite"/></circle><circle cx="81.7" cy="22.8" r="1.4" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.4s" begin="-3.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.4s" begin="-3.3s" repeatCount="indefinite"/></circle><circle cx="27.6" cy="24.8" r="1.6" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.5s" begin="-3.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.5s" begin="-3.7s" repeatCount="indefinite"/></circle><circle cx="61.0" cy="16.0" r="1.0" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.2s" begin="-4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.2s" begin="-4.1s" repeatCount="indefinite"/></circle><circle cx="20.0" cy="27.6" r="1.9" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.2s" begin="-5.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.2s" begin="-5.0s" repeatCount="indefinite"/></circle><circle cx="63.7" cy="18.9" r="1.9" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="4.9s" begin="-5.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="4.9s" begin="-5.6s" repeatCount="indefinite"/></circle><circle cx="77.9" cy="14.3" r="1.9" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="3.8s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="3.8s" begin="-1.0s" repeatCount="indefinite"/></circle><circle cx="79.8" cy="20.1" r="1.4" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.7s" begin="-2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.7s" begin="-2.1s" repeatCount="indefinite"/></circle><circle cx="42.7" cy="28.1" r="1.3" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.5s" begin="-4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.5s" begin="-4.1s" repeatCount="indefinite"/></circle><circle cx="61.6" cy="23.4" r="1.9" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.5s" begin="-6.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.5s" begin="-6.9s" repeatCount="indefinite"/></circle><circle cx="28.4" cy="21.4" r="1.8" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.9s" begin="-6.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.9s" begin="-6.3s" repeatCount="indefinite"/></circle><circle cx="63.7" cy="15.7" r="1.1" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.4s" begin="-4.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.4s" begin="-4.0s" repeatCount="indefinite"/></circle><circle cx="22.1" cy="26.0" r="1.8" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="7.0s" begin="-0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="7.0s" begin="-0.6s" repeatCount="indefinite"/></circle>
+</g>
+<circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+<path d="M24 30 A32 32 0 0 1 46 15" stroke="rgba(255,255,255,0.7)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M20 90 L80 90 L88 114 Q50 120 12 114 Z" fill="url(#lGold)"/>
+<path d="M17 100 L83 100" stroke="rgba(120,80,0,0.45)" stroke-width="2"/>
+<path d="M20 90 L80 90" stroke="#fff3b0" stroke-width="1.5" opacity="0.7"/>
+</svg>
+          <h1>Itoshiro Zuna</h1>
+          <svg class="globe globe-r" viewBox="0 0 100 124" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="rGlass" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#3a4a8c" stop-opacity="0.55"/><stop offset="0.7" stop-color="#121a44" stop-opacity="0.55"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0.22"/></radialGradient>
+<linearGradient id="rGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="0.45" stop-color="#ffd700"/><stop offset="1" stop-color="#b07a00"/></linearGradient>
+<clipPath id="rClip"><circle cx="50" cy="50" r="41"/></clipPath>
+</defs>
+<ellipse cx="50" cy="118" rx="38" ry="4" fill="rgba(255,215,0,0.18)"/>
+<circle cx="50" cy="50" r="42" fill="url(#rGlass)"/>
+<g clip-path="url(#rClip)">
+<path d="M4 86 Q30 76 50 80 Q72 84 96 76 L96 100 L4 100 Z" fill="#eef4ff"/>
+<rect x="47.5" y="74" width="5" height="9" fill="#7a4a2a"/>
+<polygon points="50,40 64,60 36,60" fill="#1f8a4c"/><polygon points="50,50 68,72 32,72" fill="#1a7a43"/><polygon points="50,30 60,46 40,46" fill="#24a058"/>
+<circle cx="44" cy="57" r="1.8" fill="#ff3b3b"/><circle cx="56" cy="66" r="1.8" fill="#ffd700"/><circle cx="53" cy="52" r="1.6" fill="#00e5ff"/><circle cx="42" cy="68" r="1.7" fill="#ff64b4"/>
+<polygon points="50,22 52.2,27 57.5,27.3 53.4,30.6 54.8,35.8 50,32.8 45.2,35.8 46.6,30.6 42.5,27.3 47.8,27" fill="#ffd700"/>
+<circle cx="38.7" cy="20.7" r="1.1" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.8s" begin="-0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.8s" begin="-0.5s" repeatCount="indefinite"/></circle><circle cx="41.4" cy="18.7" r="1.0" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.3s" begin="-0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.3s" begin="-0.3s" repeatCount="indefinite"/></circle><circle cx="22.5" cy="12.5" r="1.0" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.0s" begin="-5.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.0s" begin="-5.8s" repeatCount="indefinite"/></circle><circle cx="32.3" cy="17.9" r="1.6" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.8s" begin="-4.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.8s" begin="-4.0s" repeatCount="indefinite"/></circle><circle cx="80.5" cy="12.9" r="1.0" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.5s" begin="-2.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.5s" begin="-2.0s" repeatCount="indefinite"/></circle><circle cx="25.5" cy="21.6" r="1.2" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.4s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.4s" begin="-1.3s" repeatCount="indefinite"/></circle><circle cx="58.9" cy="11.2" r="1.3" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.4s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.4s" begin="-0.4s" repeatCount="indefinite"/></circle><circle cx="31.2" cy="21.7" r="1.6" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.0s" begin="-2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.0s" begin="-2.2s" repeatCount="indefinite"/></circle><circle cx="47.0" cy="14.9" r="1.2" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.3s" begin="-4.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.3s" begin="-4.9s" repeatCount="indefinite"/></circle><circle cx="54.8" cy="15.8" r="1.5" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.6s" begin="-5.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.6s" begin="-5.1s" repeatCount="indefinite"/></circle><circle cx="80.7" cy="13.0" r="1.0" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.0s" begin="-5.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.0s" begin="-5.3s" repeatCount="indefinite"/></circle><circle cx="49.3" cy="21.5" r="0.9" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.8s" begin="-5.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.8s" begin="-5.4s" repeatCount="indefinite"/></circle><circle cx="74.0" cy="21.6" r="1.2" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="5.9s" begin="-4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="5.9s" begin="-4.2s" repeatCount="indefinite"/></circle><circle cx="47.2" cy="23.3" r="1.8" fill="#fff" opacity="0.9"><animateTransform attributeName="transform" type="translate" values="0 -24;3 30;-2 64" dur="6.8s" begin="-3.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.15;0.8;1" dur="6.8s" begin="-3.3s" repeatCount="indefinite"/></circle>
+</g>
+<circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/>
+<path d="M24 30 A32 32 0 0 1 46 15" stroke="rgba(255,255,255,0.7)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M20 90 L80 90 L88 114 Q50 120 12 114 Z" fill="url(#rGold)"/>
+<path d="M17 100 L83 100" stroke="rgba(120,80,0,0.45)" stroke-width="2"/>
+<path d="M20 90 L80 90" stroke="#fff3b0" stroke-width="1.5" opacity="0.7"/>
+</svg>
+        </div>
         <p class="tagline"><b>Fractal stories</b> that bind science and spirit. <b>Games</b> that teach through wonder. <b>Adventures</b> for the next generation of pattern-seekers.</p>
         <div class="hero-actions">
           <a href="#books" class="btn btn-gold">Enter the Library <i class="fas fa-book-open"></i></a>
@@ -1228,6 +1325,61 @@
     document.querySelectorAll('.chip, .imprint').forEach(btn => {
       btn.addEventListener('click', () => applyBookFilter(btn.dataset.filter));
     });
+
+    // ── Holiday snow ──
+    (function () {
+      const sc = document.getElementById('snow');
+      const sx = sc.getContext('2d');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let SW = 0, SH = 0, flakes = [], sraf = 0, on = true, last = 0;
+      function makeFlake(top) {
+        const z = Math.random();
+        return {
+          x: Math.random() * SW,
+          y: top ? -10 : Math.random() * SH,
+          r: 0.8 + z * 2.6,
+          vy: 0.35 + z * 1.1,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.008 + Math.random() * 0.02,
+          a: 0.35 + z * 0.55
+        };
+      }
+      function sizeSnow() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        SW = window.innerWidth; SH = window.innerHeight;
+        sc.width = SW * dpr; sc.height = SH * dpr;
+        sc.style.width = SW + 'px'; sc.style.height = SH + 'px';
+        sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = calm ? 0 : Math.min(140, Math.floor((SW * SH) / 11000));
+        flakes = Array.from({ length: n }, () => makeFlake(false));
+      }
+      function snow(ts) {
+        if (!on) return;
+        const dt = last ? Math.min((ts - last) / 16.7, 3) : 1;
+        last = ts;
+        sx.clearRect(0, 0, SW, SH);
+        for (const f of flakes) {
+          f.sway += f.swaySpeed * dt;
+          f.y += f.vy * dt;
+          f.x += Math.sin(f.sway) * 0.45 * dt;
+          if (f.y > SH + 10) Object.assign(f, makeFlake(true));
+          if (f.x < -10) f.x = SW + 10; else if (f.x > SW + 10) f.x = -10;
+          sx.beginPath();
+          sx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sx.fillStyle = `rgba(255,255,255,${f.a})`;
+          sx.fill();
+        }
+        sraf = requestAnimationFrame(snow);
+      }
+      window.addEventListener('resize', sizeSnow, { passive: true });
+      sizeSnow();
+      document.addEventListener('visibilitychange', () => {
+        on = !document.hidden;
+        last = 0;
+        if (on && !calm) sraf = requestAnimationFrame(snow); else cancelAnimationFrame(sraf);
+      });
+      if (!calm) sraf = requestAnimationFrame(snow);
+    })();
   </script>
 </body>
 </html>
